@@ -411,4 +411,120 @@ git log --oneline --graph --all
 
 ### Task 3 – Pull Requests
 
-Pending partner collaboration. Add both pull request links after completing the task.
+Pending...
+
+
+## Part 6 – Bash Scripting and Automation
+
+### Task 1 – System Information Report
+
+Created `system_report.sh` to display system information.
+
+**Script:**
+```bash
+#!/bin/bash
+echo "===== SYSTEM REPORT ====="
+echo "Date: $(date)"
+echo "Hostname: $(hostname)"
+echo "Current User: $(whoami)"
+echo "Operating System:"
+cat /etc/os-release | grep PRETTY_NAME
+echo "Kernel Version: $(uname -r)"
+echo "Disk Usage:"
+df -h /
+echo "Memory Usage:"
+free -h
+echo "========================="
+```
+
+**Commands:**
+```bash
+chmod +x system_report.sh
+./system_report.sh
+```
+
+**Result:** Successfully displayed system information, disk usage, and memory usage.
+
+### Task 2 – Create a Backup Script
+
+Created `backup.sh` to compress the assignment folder and save the backup in `~/assignment`.
+
+**Script:**
+```bash
+#!/bin/bash
+SOURCE="$HOME/devops-assignment-1"
+DEST="$HOME/assignment"
+DATE=$(date +%Y-%m-%d_%H-%M-%S)
+mkdir -p "$DEST"
+tar -czf "$DEST/backup_$DATE.tar.gz" "$SOURCE"
+echo "Backup completed successfully!"
+echo "Backup saved in: $DEST"
+```
+
+**Commands:**
+```bash
+chmod +x backup.sh
+./backup.sh
+ls -lh ~/assignment
+```
+
+**Result:** Successfully created a compressed backup file.
+
+### Task 3 – Website Monitoring Script
+
+Created `site_check.sh` to check whether Google is reachable.
+
+**Script:**
+```bash
+#!/bin/bash
+URL="https://www.google.com"
+if curl -Is --max-time 10 "$URL" > /dev/null; then
+    echo "$(date): Website is UP - $URL"
+else
+    echo "$(date): Website is DOWN - $URL"
+fi
+```
+
+**Commands:**
+```bash
+chmod +x site_check.sh
+./site_check.sh
+```
+
+**Result:** Website was reported as UP.
+
+### Task 4 – Schedule a Cron Job
+
+Started the cron service and scheduled the website monitoring script to run every two minutes.
+
+**Commands:**
+```bash
+sudo service cron start
+crontab -e
+```
+
+**Cron Job:**
+```cron
+*/2 * * * * /home/rafay/devops-assignment-1/site_check.sh >> /home/rafay/assignment/cron.log 2>&1
+```
+
+**Verification:**
+```bash
+crontab -l
+cat ~/assignment/cron.log
+```
+
+**Result:** The cron job executed the website monitoring script at two-minute intervals and saved the results in `cron.log`.
+
+### Additional Cron Expressions
+
+1. `30 14 * * *` – Runs every day at 2:30 PM.
+2. `0 6 * * 1-5` – Runs at 6:00 AM, Monday through Friday.
+
+### Screenshots
+
+- `screenshots/p6t1-system-report.png`
+- `screenshots/p6t2-backup-created.png`
+- `screenshots/p6t3-site-check.png`
+- `screenshots/p6t4-cron-automation.png`
+
