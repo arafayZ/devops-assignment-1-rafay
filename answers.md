@@ -1,3 +1,7 @@
+# Student Information
+# Name: Abdul Rafay
+# Sid: 65540
+
 
 
 # Part 1 — DevOps Fundamentals
@@ -528,3 +532,44 @@ cat ~/assignment/cron.log
 - `screenshots/p6t3-site-check.png`
 - `screenshots/p6t4-cron-automation.png`
 
+
+### Task 3 – SSH and SCP
+
+Since a partner machine was not available, SSH and SCP were tested locally using localhost.
+
+#### 1. SSH Key Authentication
+
+A separate Ed25519 SSH key was generated for localhost authentication.
+
+**Commands used:**
+
+```bash
+ssh-keygen -t ed25519 -f ~/.ssh/id_ed25519_local -C "rafay-localhost"
+ssh-copy-id -i ~/.ssh/id_ed25519_local.pub rafay@localhost
+ssh -i ~/.ssh/id_ed25519_local rafay@localhost
+```
+
+**Result:** Successfully connected to localhost without entering the Ubuntu password.
+
+#### 2. SCP File Transfer
+
+A test file was created and transferred to the localhost `/tmp/` directory using SCP.
+
+**Commands used:**
+
+```bash
+echo "SSH localhost file transfer test" > ssh_test.txt
+
+scp -i ~/.ssh/id_ed25519_local ssh_test.txt rafay@localhost:/tmp/
+
+ssh -i ~/.ssh/id_ed25519_local rafay@localhost 'cat /tmp/ssh_test.txt'
+```
+
+**Result:** The file was transferred successfully, and its contents were verified on the destination.
+
+#### Screenshots
+
+- `screenshots/p5t3-ssh-login.png`
+- `screenshots/p5t4-scp-transfer.png`
+
+**Note:** Localhost was used instead of a partner machine because a partner machine was not available for the SSH and SCP demonstration.
