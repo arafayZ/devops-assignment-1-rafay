@@ -5,7 +5,6 @@
 
 
 # Part 1 — DevOps Fundamentals
-
 ## Task 1: Problems and DevOps Solutions
 
 **Problem 1: Slow Deployment**
@@ -54,8 +53,9 @@ Developers and Operations teams blame each other instead of working together.
 2. **Feedback:** Get quick feedback to identify and fix problems.
 3. **Continual Learning:** Learn from mistakes and continuously improve.
 
-# Part 2 — Linux Commands
 
+
+# Part 2 — Linux Commands
 ## Task 1: Create Directory Structure
 
 **Commands:**
@@ -79,6 +79,7 @@ archive  reports
 ```
 
 **Explanation:** The mkdir -p command creates directories, including parent directories. The ls -R command displays directories and their contents recursively.
+
 ## Task 2: File Permissions
 
 **Commands:**
@@ -101,6 +102,7 @@ ls -l report.txt run.sh
 - 754: Owner can read, write and execute; group can read and execute; others can read.
 
 **Screenshot:** `screenshots/p2t2.png`
+
 ## Task 3: Working with Log Files
 
 **Commands:**
@@ -221,11 +223,8 @@ Listing... Done
 **Conclusion:** The user has sudo privileges and can manage system packages using administrative commands.
 
 
-
-
-## Part 3 – Git and GitHub
-
-### Task 1 – Connect Local Repository to GitHub
+# Part 3 – Git and GitHub
+## Task 1 – Connect Local Repository to GitHub
 
 Commands:
 ```bash
@@ -236,7 +235,7 @@ git push -u origin main
 
 The local repository was successfully connected to GitHub, and the main branch was pushed to the remote repository.
 
-### Task 2 – Create and Merge a Feature Branch
+## Task 2 – Create and Merge a Feature Branch
 
 Commands:
 ```bash
@@ -252,7 +251,7 @@ git push
 
 The feature-notes branch was created. A notes.md file was added and committed. The branch was successfully merged into main using a fast-forward merge.
 
-### Task 3 – Resolve a Merge Conflict
+## Task 3 – Resolve a Merge Conflict
 
 Commands:
 ```bash
@@ -290,12 +289,7 @@ The merge was completed successfully.
 - screenshots/p3t2.png – Feature branch merge
 - screenshots/p3t3.png – Merge conflict resolution
 
-
-
-
-
-
-### Task – Understanding the Three Git Areas
+## Task – Understanding the Three Git Areas
 
 **1. Working Directory:**  
 The working directory is where we create, edit, and modify project files.
@@ -314,9 +308,9 @@ git commit -m "Update README with assignment details"
 git push origin main
 ```
 
-## Part 4: Branching, Merge Conflicts and Pull Requests
 
-### Task 1 – Create and Merge a Feature Branch
+# Part 4: Branching, Merge Conflicts and Pull Requests
+## Task 1 – Create and Merge a Feature Branch
 
 **Commands:**
 ```bash
@@ -348,7 +342,7 @@ A fast-forward merge happens when the main branch has no new commits since the f
 **Screenshot:**
 - screenshots/p4t1-graph.png – Git commit history graph.
 
-### Task 2 – Resolve a Merge Conflict
+## Task 2 – Resolve a Merge Conflict
 
 **Commands:**
 ```bash
@@ -413,14 +407,43 @@ git log --oneline --graph --all
 - screenshots/p4t2.png – Conflict markers.
 - screenshots/p4t2-merge.png – Merge commit graph.
 
-### Task 3 – Pull Requests
 
-Pending...
+# Part 4 – Git Collaboration and Pull Requests
+## Task 1 – Create a Feature Branch
+
+Created a separate feature branch to work on the assigned changes without directly modifying the main branch.
+
+### Task 2 – Git Collaboration
+
+Worked with my partner, Emaz Ali Khan, using GitHub to collaborate on the repository, exchange changes, and review contributions.
+
+### Task 3 – Pull Request Collaboration
+
+**1. Created a Pull Request**
+
+- Created a feature branch named `add-rafay-tip`.
+- Added a `tips/rafay.md` file containing three DevOps tips.
+- Pushed the branch to GitHub.
+- Created a Pull Request targeting the partner's repository.
+
+**My Pull Request:**  
+https://github.com/arafayZ/devops-assignment-1/pulls
+
+**2. Reviewed Partner's Pull Request**
+
+- Reviewed Emaz Ali Khan's Pull Request.
+- Added at least two review comments, including an inline comment.
+- Submitted my review and approval.
+- Merged the Pull Request after approval.
+
+**Partner's Pull Request:**  
+https://github.com/EmazAliKhan/devops-assignment-1/pulls
+
+**Result:** Successfully completed the Pull Request collaboration process, including creating a PR, reviewing a partner's contribution, submitting feedback, approving, and merging changes.
 
 
-## Part 6 – Bash Scripting and Automation
-
-### Task 1 – System Information Report
+# Part 6 – Bash Scripting and Automation
+## Task 1 – System Information Report
 
 Created `system_report.sh` to display system information.
 
@@ -449,7 +472,7 @@ chmod +x system_report.sh
 
 **Result:** Successfully displayed system information, disk usage, and memory usage.
 
-### Task 2 – Create a Backup Script
+## Task 2 – Create a Backup Script
 
 Created `backup.sh` to compress the assignment folder and save the backup in `~/assignment`.
 
@@ -474,7 +497,7 @@ ls -lh ~/assignment
 
 **Result:** Successfully created a compressed backup file.
 
-### Task 3 – Website Monitoring Script
+## Task 3 – Website Monitoring Script
 
 Created `site_check.sh` to check whether Google is reachable.
 
@@ -497,7 +520,7 @@ chmod +x site_check.sh
 
 **Result:** Website was reported as UP.
 
-### Task 4 – Schedule a Cron Job
+## Task 4 – Schedule a Cron Job
 
 Started the cron service and scheduled the website monitoring script to run every two minutes.
 
@@ -520,12 +543,12 @@ cat ~/assignment/cron.log
 
 **Result:** The cron job executed the website monitoring script at two-minute intervals and saved the results in `cron.log`.
 
-### Additional Cron Expressions
+## Additional Cron Expressions
 
 1. `30 14 * * *` – Runs every day at 2:30 PM.
 2. `0 6 * * 1-5` – Runs at 6:00 AM, Monday through Friday.
 
-### Screenshots
+## Screenshots
 
 - `screenshots/p6t1-system-report.png`
 - `screenshots/p6t2-backup-created.png`
@@ -533,11 +556,11 @@ cat ~/assignment/cron.log
 - `screenshots/p6t4-cron-automation.png`
 
 
-### Task 3 – SSH and SCP
+## Task 3 – SSH and SCP
 
 Since a partner machine was not available, SSH and SCP were tested locally using localhost.
 
-#### 1. SSH Key Authentication
+### 1. SSH Key Authentication
 
 A separate Ed25519 SSH key was generated for localhost authentication.
 
@@ -551,7 +574,7 @@ ssh -i ~/.ssh/id_ed25519_local rafay@localhost
 
 **Result:** Successfully connected to localhost without entering the Ubuntu password.
 
-#### 2. SCP File Transfer
+### 2. SCP File Transfer
 
 A test file was created and transferred to the localhost `/tmp/` directory using SCP.
 
@@ -567,7 +590,7 @@ ssh -i ~/.ssh/id_ed25519_local rafay@localhost 'cat /tmp/ssh_test.txt'
 
 **Result:** The file was transferred successfully, and its contents were verified on the destination.
 
-#### Screenshots
+### Screenshots
 
 - `screenshots/p5t3-ssh-login.png`
 - `screenshots/p5t4-scp-transfer.png`
